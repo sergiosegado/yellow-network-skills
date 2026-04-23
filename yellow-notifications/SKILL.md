@@ -1,7 +1,7 @@
 ---
 name: yellow-notifications
 description: |
-  The four server-to-client Nitro RPC notifications ClearNode pushes over the same WebSocket — `bu` (balance update), `cu` (channel update), `tr` (transfer), `asu` (app session update). Covers when each fires, exact payload field names, how to route them client-side (requestId = 0), and common patterns (balance UI hydration, live channel monitoring, transfer receipts, app-session reactive updates). Use when: implementing real-time UI, reconciling state without polling, or debugging why a notification isn't arriving.
+  The five server-to-client Nitro RPC notifications ClearNode pushes over the same WebSocket — `assets` (connection-hydration push fired once on connect), `bu` (balance update), `cu` (channel update), `tr` (transfer), `asu` (app session update). Covers when each fires, exact payload field names, how to route them client-side (requestId = 0), and common patterns (balance UI hydration, live channel monitoring, transfer receipts, app-session reactive updates). Use when: implementing real-time UI, reconciling state without polling, or debugging why a notification isn't arriving.
 version: 1.0.0
 sdk_version: "@erc7824/nitrolite@^0.5.3"
 network: mainnet
@@ -51,7 +51,22 @@ if (id === 0 || !pendingCallbacks.has(id)) {
 }
 ```
 
-## The four notifications
+## The five notifications
+
+### `assets` — connection-hydration push
+
+Fired **once, automatically, on every fresh WebSocket connect** — before
+`auth_request`. Same payload shape as `get_assets` so you can warm an asset
+cache without an explicit query:
+
+```json
+{ "assets": [
+  { "token": "0x...", "chain_id": 137, "symbol": "usdc", "decimals": 6 },
+  ...
+]}
+```
+
+Treat this as "free" and use it to pre-populate any per-asset lookups.
 
 ### `bu` — Balance Update
 

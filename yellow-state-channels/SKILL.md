@@ -3,6 +3,7 @@ name: yellow-state-channels
 description: |
   On-chain state channel protocol patterns for Yellow Network (ERC-7824 / Nitrolite). Covers channel lifecycle (open, operate, close), cooperative and unilateral close paths, on-chain contracts, data structures, challenge-response, app sessions vs payment channels, and the security model. Use when: working with channel creation/closing, debugging disputes, understanding the on-chain security layer, or building custom adjudicators.
 version: 3.0.0
+sdk_version: "@erc7824/nitrolite@^0.5.3"
 network: mainnet
 last_verified: 2026-04-23
 user-invocable: true

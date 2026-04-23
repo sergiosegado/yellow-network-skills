@@ -52,13 +52,13 @@ if (method === 'error') {
 | `Invalid session key format` | Session key malformed | Same |
 | `Invalid parameters` | Missing/invalid required field | Re-check `auth_request` schema |
 | `Session key already registered` | The `session_key` address was used in a prior auth | Generate a fresh keypair |
-| `Invalid signature` | EIP-712 Policy signature doesn't recover to `address` | Ensure sigs are by **main wallet**, not session key; verify JSON bytes match |
+| `invalid challenge or signature` | Policy signature doesn't recover to `address`, or challenge isn't in pending auths. Current sandbox collapses the old `Invalid signature` / `Invalid challenge` / `Challenge mismatch` rows into this one string. | Ensure sigs are by **main wallet** (not session key); verify JSON bytes match; retry with a fresh `auth_request` if the challenge has aged out |
 | `Challenge expired` | More than 5 minutes between `auth_request` and `auth_verify` | Start over with a fresh `auth_request` |
 | `Challenge already used` | Challenge previously verified (replay) | Fresh `auth_request` |
-| `Invalid challenge` / `Challenge mismatch` | Challenge isn't in pending auths | Fresh `auth_request` |
+| `failed to generate JWT token` | Policy signature verified, but server-side JWT issuance failed — typically because the account has never been registered on this ClearNode | Register/fund the wallet before auth, or retry if the server was transiently unavailable |
 | `session expired, please re-authenticate` | Session `expires_at` passed | Re-auth with fresh `auth_request` |
 | `Session key allowance exceeded: <required>, <remaining>` | Aggregate spend exceeded the allowance for an asset | Rotate with a new allowance |
-| `Authentication required: session not established` | Calling authenticated methods before auth completed | Run the 3-step auth flow |
+| `authentication required` | Calling authenticated methods before auth completed (the short, lowercase form the sandbox currently returns — older docs show `Authentication required: session not established`) | Run the 3-step auth flow |
 
 ### Transfers
 

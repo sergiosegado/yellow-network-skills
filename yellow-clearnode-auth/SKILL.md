@@ -78,6 +78,13 @@ If you see the right column, it's stale — fix before anything else.
 `auth_request` is unsigned (public). Server validates addresses, checks the
 session key is not already registered, and replies `auth_challenge`.
 
+> **SDK compatibility note.** `@erc7824/nitrolite@0.5.3`'s
+> `createAuthRequestMessage` helper still emits both `application` **and**
+> a redundant `app_name`, and uses `expire` (a seconds **string**) rather
+> than `expires_at` (ms). The sandbox accepts either shape so existing SDK
+> users don't break, but the canonical wire format documented here — `expires_at`
+> in ms, `application` only — is what fresh integrations should emit.
+
 ### `application` — security footgun
 
 If you **omit `application`** (or pass the literal string `"clearnode"`),

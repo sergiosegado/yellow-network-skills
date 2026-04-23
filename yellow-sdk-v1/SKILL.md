@@ -74,24 +74,29 @@ names in the same client — the wire format is incompatible.
 
 ## Common operations
 
+v1 takes **positional args** (not object params) and amounts are `Decimal`
+from `decimal.js`:
+
 ```ts
-// Deposits → unified balance
-await client.deposit({ chainId: 137, token: '0x…', amount: '100' });
+import Decimal from 'decimal.js';
 
-// Transfers
-await client.transfer({ destination: '0x…', allocations: [{ asset: 'usdc', amount: '50' }] });
+// Deposits → unified balance — (blockchainId, asset, amount)
+await client.deposit(137n, '0xUSDCAddress', new Decimal('100'));
 
-// App session (after registerApp)
-const sessionId = await client.createAppSession({ application, definition, allocations });
+// Transfers — (recipientWallet, asset, amount)
+await client.transfer('0xRecipient', 'usdc', new Decimal('50'));
 
-// Channel lifecycle
-await client.closeHomeChannel();
-await client.challenge(channelId, state);
-await client.checkpoint(channelId, state);
+// App session — (definition, sessionData, quorumSigs, opts?)
+const { appSessionId } = await client.createAppSession(definition, sessionData, [sig]);
 
-// Queries (namespaced)
+// Channel lifecycle — single-arg forms
+await client.closeHomeChannel('usdc');
+await client.challenge(state);
+await client.checkpoint('usdc');
+
+// Queries
 await client.ping();
-const { balances } = await client.getBalances();
+const balances = await client.getBalances(ownerAddress);
 ```
 
 See `reference.md` for the full method catalogue (Client + signers + options

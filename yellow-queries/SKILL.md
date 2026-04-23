@@ -51,7 +51,7 @@ Get these wrong and your client breaks:
 | `get_rpc_history` | `{ rpc_entries: [...] }` (NOT `rpc_history`) |
 | `get_session_keys` | `{ session_keys: [...] }` with per-asset allowance breakdown |
 | `get_user_tag` | `{ tag }` — takes **no params**, returns caller's tag |
-| `ping` | `{}` — empty object. A non-error response is the signal |
+| `ping` | method in response is `pong`, result is literally `null`. A non-error response is the signal |
 
 Transaction rows use `from_account` / `to_account` (NOT `sender`/`receiver`).
 

@@ -188,21 +188,21 @@ await client.deposit(token, amount);
 await client.approveTokens(token, amount);    // ERC-20 pre-approve
 await client.withdrawal(token, amount);
 
-// Channels (on-chain)
-await client.createChannel(params);
-await client.depositAndCreateChannel(params);  // combined flow
-await client.resizeChannel(channelId, state, sigs);
-await client.closeChannel(channelId, state, sigs);
-await client.checkpointChannel(channelId, state, sigs);
-await client.challengeChannel(channelId, state, sigs);
+// Channels (on-chain) — each takes a single params object
+const { channelId, initialState, txHash } = await client.createChannel(params);
+await client.depositAndCreateChannel(tokenAddress, depositAmount, params);
+await client.resizeChannel(resizeParams);
+await client.closeChannel(closeParams);
+await client.checkpointChannel(checkpointParams);
+await client.challengeChannel(challengeParams);
 
 // Read
-await client.getOpenChannels(account);
-await client.getAccountBalance(account, token);
-await client.getChannelBalance(channelId);
+await client.getOpenChannels();                       // no args — returns ChannelId[]
+await client.getAccountBalance(tokenAddress);         // tokenAddress | tokenAddress[]
+await client.getChannelBalance(channelId, tokenAddress);
 await client.getChannelData(channelId);
-await client.getTokenAllowance(owner, spender, token);
-await client.getTokenBalance(owner, token);
+await client.getTokenAllowance(tokenAddress);         // one arg: the ERC-20
+await client.getTokenBalance(tokenAddress);
 ```
 
 **These are chain-level transactions**, not RPC messages. Name collisions

@@ -34,7 +34,7 @@ to hydrate UI, reconcile accounting, and verify protocol health.
 
 ```json
 req:  { /* no params */ }
-res:  {}    // empty object — the fact that a non-error response came back is the signal
+res:  null  // response method is "pong"; result is literally null. A non-error response is the signal
 ```
 
 No params, no body. Use on a 30s timer to keep the connection healthy and
@@ -177,8 +177,9 @@ const { ledger_entries } = await client.send('get_ledger_entries', {
 });
 ```
 
-Each entry: `id`, `account_id`, `account_type` (e.g., 1000 = asset),
-`asset`, `participant`, `credit`, `debit`, `created_at` (ISO 8601).
+Each entry: `id`, `account_id`, `account_type` (integer — observed `0`
+on the sandbox for the default asset ledger), `asset`, `participant`,
+`credit`, `debit`, `created_at` (ISO 8601).
 
 ## `get_ledger_transactions`
 

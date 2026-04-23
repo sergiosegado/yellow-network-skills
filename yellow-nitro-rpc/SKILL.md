@@ -37,7 +37,7 @@ envelope — spec: <https://docs.yellow.org/docs/protocol/off-chain/message-form
 | Field | Type | Notes |
 |---|---|---|
 | `requestId` | uint64 | Client-generated, unique per connection. Correlates the response. |
-| `method` | string | `snake_case` RPC name (`auth_request`, `create_app_session`, `transfer`…). Response echoes the same method — **except** `auth_request` → `auth_challenge` and any error → `error`. |
+| `method` | string | `snake_case` RPC name (`auth_request`, `create_app_session`, `transfer`…). Response echoes the same method — **except** `auth_request` → `auth_challenge`, `ping` → `pong`, and any error → `error`. |
 | `params` | object | Method-specific. See Auth, Transfer, App Sessions, Channels specs. |
 | `result` | object | On `res`, replaces `params`. |
 | `timestamp` | uint64 | **Unix milliseconds** (not seconds). `Date.now()`. |
@@ -74,8 +74,8 @@ bytes you transmit.
 ## Notifications (server-initiated)
 
 ClearNode pushes unsolicited notifications using `res` with `requestId` = 0.
-The four notification methods are `bu`, `cu`, `tr`, `asu` — full catalog
-lives in `yellow-notifications`.
+The five notification methods are `assets` (hydration push on connect), `bu`,
+`cu`, `tr`, `asu` — full catalog lives in `yellow-notifications`.
 
 ```json
 { "res": [0, "assets", { "assets": [...] }, 1776953834665] }

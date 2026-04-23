@@ -36,9 +36,9 @@ v0.5.3 is **not a `Client` class**. You bring your own WebSocket; the SDK
 provides:
 
 1. **RPC message builders** — `createXxxMessage` functions producing signed
-   wire bytes for each Nitro RPC method. ~37 functions.
+   wire bytes for each Nitro RPC method. 36 functions.
 2. **Response parsers** — `parseXxxResponse` functions that type-narrow
-   inbound JSON into discriminated unions. ~30 functions. **Main entry
+   inbound JSON into discriminated unions. 33 functions. **Main entry
    point: `parseAnyRPCResponse`** (not `parseRPCResponse` — that name does
    NOT exist).
 3. **Signers + crypto** — `createEIP712AuthMessageSigner`,
@@ -87,7 +87,7 @@ ws.onmessage = async (ev) => {
 | bare `getSessionKeys` / `revokeSessionKey` | `createGetSessionKeysMessage` / `createRevokeSessionKeyMessage` |
 | bare `createChannel` (expecting RPC) | RPC builder is `createCreateChannelMessage`; `NitroliteClient.createChannel` is the on-chain method |
 
-See `reference.md` for the full export catalogue (all 37 builders, 30
+See `reference.md` for the full export catalogue (all 36 builders, 33
 parsers, and `NitroliteClient` methods).
 
 ## Skip the SDK when
@@ -107,7 +107,7 @@ from `parseAnyRPCResponse`, or need EIP-1271/6492 smart-wallet wrapping.
 
 **reference.md** — read when you need:
 
-- Full catalogue of all 37 `createXxxMessage` builders by category
+- Full catalogue of all 36 `createXxxMessage` builders by category
 - All ~30 `parseXxxResponse` parsers including notification parsers (`bu`/`cu`/`tr`/`asu`)
 - `NitroliteRPC` class statics (`createRequest`, `signRequestMessage`, `verifySingleSignature`)
 - `NitroliteClient` on-chain method catalogue (deposit/withdrawal/createChannel/checkpointChannel/challengeChannel)

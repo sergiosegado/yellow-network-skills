@@ -7,8 +7,9 @@ Every skill here is cross-checked against `docs.yellow.org/docs/0.5.x/**`,
 the `@erc7824/nitrolite@0.5.3` tarball, and the active `@yellow-org/sdk@1.2.0`
 package.
 
-**14 skills, zero platform assumptions.** If something here doesn't work on
-a vanilla ClearNode, it's a bug — file an issue.
+**14 skills, zero platform assumptions** — each one describes the
+protocol, SDKs, or on-chain contracts in terms a vanilla ClearNode client
+can consume directly.
 
 ---
 
